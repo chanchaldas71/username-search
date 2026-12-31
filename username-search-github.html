@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Username Search — Digital Footprint & OSINT Search by Abhijit Das</title>
+<meta name="description" content="Search a username across 45 public platforms, check an email, or look up a domain. Free OSINT username search tool by Abhijit Das, Global Cyber Security.">
+<meta name="keywords" content="username search, OSINT, digital footprint, email lookup, domain lookup, Abhijit Das, Global Cyber Security">
+<meta name="author" content="Abhijit Das">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Username Search — Search for Digital Footprints">
+<meta property="og:description" content="Search a username across 45 public platforms, check an email, or look up a domain.">
+<meta property="og:site_name" content="Username Search by Abhijit Das">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8a2a'/%3E%3Ccircle cx='27' cy='27' r='13' fill='none' stroke='%23111' stroke-width='6'/%3E%3Cpath d='M37 37 L50 50' stroke='%23111' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip}
+:root{--bg:#070708;--panel:#101013;--panel2:#15151a;--line:#26262e;--text:#f5f2ee;--muted:#b8b2aa;--dim:#8d8880;--orange:#ff8a2a;--orange2:#ff6a1a;--green:#3ddc97;--red:#ff6b6b;--radius:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Archivo,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+button,[role=button],input{min-height:40px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+/* Header */
+header{position:sticky;top:0;z-index:60;background:rgba(7,7,8,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em;white-space:nowrap;padding:8px 0}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--orange);display:grid;place-items:center;color:#14100c;font-size:19px;font-weight:900}
+.logo span{color:var(--orange)}
+.menu{display:flex;align-items:center;gap:4px;margin-left:auto}
+.menu-item{position:relative}
+.menu-btn{background:none;border:0;color:#ddd8d1;padding:12px 12px;border-radius:9px;font-weight:600;font-size:15px;display:flex;gap:6px;align-items:center}
+.menu-btn:hover,.menu-item:hover .menu-btn,.menu-item:focus-within .menu-btn{background:#1b1b21;color:#fff}
+.chev{font-size:11px;color:var(--dim);transition:.2s}.menu-item:hover .chev{transform:rotate(180deg);color:var(--orange)}
+/* Mega menu: hidden normally, shown only on hover / keyboard focus */
+.mega{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);width:min(760px,92vw);background:#101014;border:1px solid #2b2b34;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.65);padding:8px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,transform .18s,visibility .18s}
+.menu-item:hover .mega,.menu-item:focus-within .mega{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.mega-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.mega-col{padding:18px 20px}.mega-col+.mega-col{border-left:1px solid var(--line)}
+.mega h4{margin:0 0 14px;font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.mega a{display:block;padding:9px 8px;margin:0 -8px;border-radius:9px}
+.mega a:hover{background:#1c1c23}
+.mega a b{display:block;font-size:15px}.mega a small{display:block;color:var(--muted);margin-top:3px;line-height:1.4;font-size:13px}
+.mega .plain a{font-weight:700;font-size:15px}
+.nav-actions{display:flex;align-items:center;gap:14px;margin-left:8px}
+.login{background:none;border:0;color:#fff;font-weight:700;padding:10px 4px}
+.create{background:var(--orange);color:#1a1208;border:0;border-radius:10px;padding:11px 18px;font-weight:800}
+.create:hover{background:#ffa04d}
+.burger{display:none;background:#17171d;border:1px solid var(--line);color:#fff;border-radius:10px;width:44px;font-size:20px}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:14px 22px 22px;background:#0b0b0e}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:13px 4px;border-bottom:1px solid #1d1d24;font-weight:700}
+/* Hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:72px 0 74px;background:radial-gradient(760px 480px at 50% 38%,rgba(255,122,26,.30),rgba(120,52,10,.16) 45%,transparent 72%),radial-gradient(500px 300px at 85% 0%,rgba(255,138,42,.10),transparent 70%),#070708}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #4a3a2c;background:rgba(20,16,12,.65);border-radius:999px;padding:8px 16px;font-size:13.5px;color:#d8cfc4}
+.pill b{color:#fff}.pill i{color:var(--orange);font-style:normal}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.04;margin:34px 0 20px;letter-spacing:-.02em;font-weight:900}
+.hero h1 .mono{display:block;font-family:"JetBrains Mono",monospace;color:var(--orange);font-weight:700;letter-spacing:-.03em}
+.hero p.lead{max-width:680px;margin:0 auto;color:#d6cfc6;font-size:clamp(17px,2.4vw,21px);line-height:1.55}
+.tabs{max-width:880px;margin:46px auto 0;display:flex;flex-wrap:wrap;justify-content:center;background:rgba(18,15,13,.72);border:1px solid #3d332a;border-radius:12px;padding:6px;gap:2px}
+.tab{background:none;border:0;color:#cfc7bc;padding:11px 16px;border-radius:8px;font-weight:600;display:flex;gap:8px;align-items:center}
+.tab:hover{color:#fff;background:#241d17}.tab.active{background:#3a2c20;color:#fff}
+.searchbar{max-width:880px;margin:18px auto 0;display:flex;align-items:center;gap:10px;background:rgba(32,25,19,.82);border:1px solid #5a4633;border-radius:999px;padding:7px 7px 7px 24px}
+.searchbar .at{color:#cbb9a4;font-size:20px}
+.searchbar input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:18px}
+.searchbar input::placeholder{color:#b7a894}
+.go{width:54px;height:54px;flex:0 0 54px;border:0;border-radius:12px;background:var(--orange);color:#1a1208;font-size:24px;font-weight:900}
+.go:hover{background:#ffa04d}
+.hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:11px;padding:14px 24px;font-weight:700;border:1px solid #4a3d30;background:rgba(20,16,12,.6);color:#fff}
+.btn.orange{color:var(--orange);border-color:#6b4423}
+.btn.solid{background:var(--orange);color:#1a1208;border-color:var(--orange)}
+.btn:hover{filter:brightness(1.12)}
+.helper{color:var(--dim);font-size:14px;margin-top:16px}
+.error{color:#ffb1a1;min-height:22px;margin-top:10px;font-weight:600}
+/* Results */
+section{padding:76px 0}
+section.alt{background:#0b0b0e;border-top:1px solid #1c1c22;border-bottom:1px solid #1c1c22}
+.kicker{color:var(--orange);font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(30px,4.5vw,46px);line-height:1.12;margin:12px 0 14px;letter-spacing:-.02em}
+.sub{color:var(--muted);line-height:1.65;max-width:720px;font-size:17px}
+#results{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.stat b{font-size:32px;display:block}.stat span{color:var(--muted);font-size:14px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0 22px}
+.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);color:#fff;border-radius:11px;padding:11px 14px}
+.chip{background:var(--panel);border:1px solid var(--line);color:#ddd;border-radius:999px;padding:10px 16px;font-weight:700}
+.chip.active{background:var(--orange);color:#1a1208;border-color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card:hover{border-color:#3d3d49}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.avatar{width:44px;height:44px;border-radius:12px;background:#221a13;color:var(--orange);display:grid;place-items:center;font-weight:900;font-size:18px;flex:0 0 44px}
+.card h3{margin:0;font-size:18px}.cat{color:var(--dim);font-size:13px;margin-top:3px}
+.status{font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;background:#22222a;color:#cfc9c0;white-space:nowrap}
+.status.found{background:rgba(61,220,151,.15);color:var(--green)}
+.status.notfound{background:rgba(255,107,107,.13);color:var(--red)}
+.url{color:var(--muted);font-size:13.5px;word-break:break-all;line-height:1.5;margin:14px 0;min-height:40px}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{border:1px solid var(--line);background:#17171e;color:#fff;border-radius:9px;padding:9px 13px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center}
+.small-btn.primary{background:var(--orange);color:#1a1208;border-color:var(--orange)}
+.small-btn:hover{filter:brightness(1.15)}
+.history{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.history button{background:#17171e;border:1px solid var(--line);color:#eee;border-radius:999px;padding:9px 15px;font-weight:700}
+/* Feature / service cards */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.feature .icon{width:48px;height:48px;border-radius:13px;background:#241a11;color:var(--orange);display:grid;place-items:center;font-size:22px;margin-bottom:18px}
+.feature h3{margin:0 0 10px;font-size:20px}.feature p{color:var(--muted);line-height:1.65;margin:0}
+.feature a{color:var(--orange);font-weight:800;display:inline-block;margin-top:16px;padding:6px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;counter-reset:step}
+.step{border-top:2px solid #33261a;padding-top:22px}
+.step b.num{font-family:"JetBrains Mono",monospace;color:var(--orange);font-size:15px}
+.step h3{margin:10px 0}.step p{color:var(--muted);line-height:1.65}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.service-list{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service-list li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px;font-weight:700}
+.service-list li:before{content:"✓ ";color:var(--orange);font-weight:900}
+.profile-card{background:linear-gradient(160deg,#1c140d,#101014 55%);border:1px solid #3a2c1e;border-radius:22px;padding:30px}
+.profile-card .initials{width:72px;height:72px;border-radius:50%;background:var(--orange);color:#1a1208;display:grid;place-items:center;font-size:26px;font-weight:900}
+.profile-card h3{font-size:28px;margin:18px 0 6px}.profile-card p{color:var(--muted);line-height:1.65}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.price{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px}
+.price.featured{border-color:#6b4423;background:linear-gradient(160deg,#1d140c,#101014 60%)}
+.price h3{margin:0;font-size:24px}.price .amount{font-size:38px;font-weight:900;margin:18px 0 4px}.price .amount small{font-size:15px;color:var(--muted)}
+.price ul{color:var(--muted);line-height:2;padding-left:20px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 22px;margin-top:12px}
+summary{cursor:pointer;font-weight:800;padding:16px 0;min-height:44px}
+details p{color:var(--muted);line-height:1.7;margin:0 0 18px}
+/* Footer */
+footer{background:#08080a;border-top:1px solid var(--line);padding:64px 0 34px}
+.foot-top{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;padding-bottom:42px;border-bottom:1px solid var(--line)}
+.foot-top p{color:var(--muted);line-height:1.65;max-width:480px}
+.subscribe{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.subscribe h3{margin:0 0 16px}
+.subscribe form{display:flex;gap:0}
+.subscribe input{flex:1;min-width:0;background:#0b0b0e;border:1px solid var(--line);border-radius:10px 0 0 10px;color:#fff;padding:13px 15px}
+.subscribe button{background:#26262f;color:#fff;border:1px solid var(--line);border-radius:0 10px 10px 0;padding:13px 20px;font-weight:800}
+.subscribe small{color:var(--dim);display:block;margin-top:12px;line-height:1.5}
+.foot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;padding:42px 0;border-bottom:1px solid var(--line)}
+.foot-grid h4{margin:0 0 16px}
+.foot-grid a{display:block;color:var(--muted);padding:7px 0}
+.foot-grid a:hover{color:var(--orange)}
+.foot-bottom{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:26px;color:var(--dim);font-size:14px}
+.foot-bottom nav{display:flex;gap:20px;flex-wrap:wrap}.foot-bottom a{padding:8px 0}
+.socials{display:flex;gap:10px}.socials a{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:#ddd;font-weight:800;padding:0}
+/* Modal */
+.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);padding:20px;overflow:auto}
+.modal.open{display:grid;place-items:center}
+.modal-card{width:min(460px,100%);background:#101014;border:1px solid #33333e;border-top:3px solid var(--orange);border-radius:20px;padding:34px;position:relative}
+.modal-card h2{font-size:30px;text-align:center}.modal-card h2 span{color:var(--orange)}
+.modal-card .sub{text-align:center;margin:0 auto 24px}
+.close{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:#1b1b22;border:1px solid var(--line);color:#fff;font-size:18px}
+.field{margin-bottom:16px}.field label{display:block;font-weight:700;margin-bottom:8px}
+.field input{width:100%;background:#17171e;border:1px solid var(--line);border-radius:11px;color:#fff;padding:14px}
+.modal-card .wide{width:100%;justify-content:center}
+.note{background:#1c150e;border:1px solid #4a3420;color:#e8d9c6;border-radius:12px;padding:14px 16px;line-height:1.6;font-size:14px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:#fff;color:#111;font-weight:800;border-radius:12px;padding:14px 20px;opacity:0;pointer-events:none;transition:.25s;z-index:120;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1080px){.menu{display:none}.burger{display:block}.nav-actions{margin-left:auto}.grid,.cards3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ .wrap{padding:0 16px}.nav{gap:8px}.logo{font-size:12.5px;gap:7px}.logo-mark{width:30px;height:30px;flex:0 0 30px}.login{display:none}.create{padding:9px 11px;font-size:13px;white-space:nowrap}.burger{width:40px;flex:0 0 40px}.nav-actions{gap:8px}
+ .hero{padding:48px 0 56px}.tabs{justify-content:flex-start}.tab{padding:10px 12px;font-size:14px}
+ .searchbar{padding-left:16px}.searchbar input{font-size:16px}.go{width:48px;height:48px;flex-basis:48px}
+ section{padding:54px 0}.grid,.cards3,.steps,.split,.price-grid,.foot-top{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.service-list{grid-template-columns:minmax(0,1fr)}
+ .foot-top>*,.split>*,.subscribe{min-width:0}.subscribe form{max-width:100%}
+ .mega{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Username Search home"><span class="logo-mark">⌕</span> USERNAME&nbsp;<span>SEARCH</span></a>
+
+  <nav class="menu" aria-label="Main navigation">
+   <div class="menu-item"><button class="menu-btn" type="button">Platform <span class="chev">⌄</span></button>
+    <div class="mega"><div class="mega-grid">
+     <div class="mega-col"><h4>Workspace</h4>
+      <a href="#search"><b>Investigation search</b><small>Username, email and domain checks in one place</small></a>
+      <a href="#results" onclick="return goResults()"><b>Results &amp; report</b><small>Mark findings and download a clean report</small></a>
+      <a href="#services"><b>Professional help</b><small>Verified OSINT investigation by Abhijit Das</small></a></div>
+     <div class="mega-col"><h4>Evidence &amp; data</h4>
+      <a href="#how"><b>Manual verification</b><small>Every result opens the real public profile</small></a>
+      <a href="#types"><b>Search types</b><small>Eight ways to start a public-source check</small></a></div>
+     <div class="mega-col"><h4>Get started</h4>
+      <a href="#search"><b>Try a free search</b><small>Look up a username, email or domain</small></a>
+      <a href="https://www.fiverr.com/chanchaldas71/" target="_blank" rel="noopener"><b>Custom investigation</b><small>Discuss a tailored case on Fiverr</small></a></div>
+    </div></div></div>
+
+   <div class="menu-item"><button class="menu-btn" type="button">Features <span class="chev">⌄</span></button>
+    <div class="mega"><div class="mega-grid">
+     <div class="mega-col"><h4>Search coverage</h4>
+      <a href="#types"><b>Search types</b><small>Explore all 8 search options</small></a>
+      <a href="#search"><b>45 platforms</b><small>Social, creator, developer and community sites</small></a>
+      <a href="#how"><b>One search</b><small>Generate every profile link at once</small></a></div>
+     <div class="mega-col"><h4>Search tools</h4>
+      <a href="#results" onclick="return goResults()"><b>Found / not found</b><small>Record what you verify, platform by platform</small></a>
+      <a href="#results" onclick="return goResults()"><b>Copy &amp; download report</b><small>Turn saved findings into a report</small></a>
+      <a href="#search"><b>Session history</b><small>Re-run a search from this visit</small></a></div>
+     <div class="mega-col"><h4>Casework</h4>
+      <a href="#services"><b>Scam &amp; fake-profile checks</b><small>Evidence-based verification before you trust</small></a>
+      <a href="#pricing"><b>Professional report</b><small>Formal, client-ready investigation report</small></a></div>
+    </div></div></div>
+
+   <div class="menu-item"><button class="menu-btn" type="button">Data sources <span class="chev">⌄</span></button>
+    <div class="mega"><div class="mega-grid">
+     <div class="mega-col plain"><h4>People &amp; accounts</h4>
+      <a href="#search" data-tab-link="username">Username search</a><a href="#search" data-tab-link="email">Email OSINT</a>
+      <a href="#search" data-tab-link="phone">Phone number OSINT</a><a href="#search" data-tab-link="people">People search</a></div>
+     <div class="mega-col plain"><h4>Online activity &amp; security</h4>
+      <a href="#search" data-tab-link="domain">Domain search</a><a href="#search" data-tab-link="threat">Threat intelligence</a>
+      <a href="#search" data-tab-link="breach">Data breach search</a><a href="#search" data-tab-link="company">Company search</a></div>
+     <div class="mega-col plain"><h4>Records &amp; assets</h4>
+      <a href="#guides">Reverse image guide</a><a href="#guides">Scam warning signs</a>
+      <a href="#guides">Verify a profile</a><a href="#types">All search types →</a></div>
+    </div></div></div>
+
+   <div class="menu-item"><button class="menu-btn" type="button">Industries <span class="chev">⌄</span></button>
+    <div class="mega" style="width:min(560px,92vw)"><div class="mega-grid" style="grid-template-columns:1fr 1fr">
+     <div class="mega-col plain"><h4>Investigation &amp; research</h4>
+      <a href="#services">Fraud &amp; scam victims</a><a href="#services">Journalism &amp; research</a>
+      <a href="#services">Legal professionals</a><a href="#services">Background checks</a></div>
+     <div class="mega-col plain"><h4>Security &amp; compliance</h4>
+      <a href="#services">Cyber security</a><a href="#services">Insurance &amp; fraud</a>
+      <a href="#services">Small businesses</a><a href="#services">Executive protection</a></div>
+    </div></div></div>
+
+   <div class="menu-item"><button class="menu-btn" type="button">Resources <span class="chev">⌄</span></button>
+    <div class="mega" style="width:min(560px,92vw)"><div class="mega-grid" style="grid-template-columns:1fr 1fr">
+     <div class="mega-col"><h4>Learn &amp; get help</h4>
+      <a href="#guides"><b>OSINT guides</b><small>Field guides and verification checklists</small></a>
+      <a href="#faq"><b>FAQ</b><small>How results and verification work</small></a>
+      <a href="#how"><b>How it works</b><small>From username to verified report</small></a></div>
+     <div class="mega-col"><h4>Company</h4>
+      <a href="#about"><b>About</b><small>Abhijit Das &amp; Global Cyber Security</small></a>
+      <a href="#services"><b>Services</b><small>What you can hire me to investigate</small></a>
+      <a href="mailto:contact.abhijitdas.com@gmail.com"><b>Contact us</b><small>contact.abhijitdas.com@gmail.com</small></a></div>
+    </div></div></div>
+
+   <div class="menu-item"><a class="menu-btn" href="#pricing">Pricing</a></div>
+  </nav>
+
+  <div class="nav-actions">
+   <button class="login" type="button" onclick="openModal('login')">Log in</button>
+   <button class="create" type="button" onclick="openModal('signup')">Create account</button>
+   <button class="burger" type="button" aria-label="Open menu" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
+  </div>
+ </div>
+ <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+  <a href="#search">Free search</a><a href="#types">Search types</a><a href="#how">How it works</a>
+  <a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#guides">Guides</a><a href="#about">About</a>
+  <a href="#" onclick="openModal('login');return false">Log in</a>
+ </nav>
+</header>
+
+<main id="top">
+ <!-- HERO / SEARCH -->
+ <div class="hero" id="search">
+  <div class="wrap">
+   <div class="pill"><i>🛡</i> Professional OSINT Tool <b>by Abhijit Das</b></div>
+   <h1>Search for <span class="mono" id="heroWord">Digital Footprints</span></h1>
+   <p class="lead">Search a username across 45 public platforms, check an email, or look up a domain. See what exists, what doesn't, and what to verify manually — no guessing.</p>
+
+   <div class="tabs" role="tablist" aria-label="Search type">
+    <button class="tab active" data-tab="username" type="button">👤 Username</button>
+    <button class="tab" data-tab="email" type="button">✉ Email</button>
+    <button class="tab" data-tab="phone" type="button">📞 Phone</button>
+    <button class="tab" data-tab="people" type="button">👥 People</button>
+    <button class="tab" data-tab="company" type="button">🏢 Company</button>
+    <button class="tab" data-tab="domain" type="button">🌐 Domain</button>
+    <button class="tab" data-tab="threat" type="button">🛡 Threat intel</button>
+    <button class="tab" data-tab="breach" type="button">🗄 Data breach</button>
+   </div>
+
+   <form class="searchbar" id="searchForm">
+    <span class="at" id="prefix">@</span>
+    <input id="query" type="text" placeholder="Enter username" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Search query">
+    <button class="go" type="submit" aria-label="Search">⌕</button>
+   </form>
+   <div class="error" id="error" role="alert"></div>
+
+   <div class="hero-cta">
+    <button class="btn" type="button" onclick="runSearch()">⌕ Start Free Search</button>
+    <a class="btn orange" href="#pricing">⬡ Try Professional Search</a>
+   </div>
+   <p class="helper" id="helper">Free · No account needed · Public sources only · You verify each profile yourself</p>
+   <div class="history" id="history" style="justify-content:center"></div>
+  </div>
+ </div>
+
+ <!-- RESULTS -->
+ <section id="results">
+  <div class="wrap">
+   <div class="kicker">Search results</div>
+   <h2 id="resultsTitle">Results</h2>
+   <p class="sub">Open each profile to verify it is real and belongs to the same person. Mark <b>Found</b> or <b>Not found</b> as you check — a matching username alone is a lead, not proof of identity.</p>
+   <div class="stats">
+    <div class="stat"><b id="statTotal">0</b><span>Platforms checked</span></div>
+    <div class="stat"><b id="statFound" style="color:var(--green)">0</b><span>Marked found</span></div>
+    <div class="stat"><b id="statNot" style="color:var(--red)">0</b><span>Marked not found</span></div>
+    <div class="stat"><b id="statLeft">0</b><span>Still to verify</span></div>
+   </div>
+   <div class="toolbar">
+    <input id="filter" type="search" placeholder="Filter platforms…" aria-label="Filter platforms">
+    <button class="chip active" data-filter="all" type="button">All</button>
+    <button class="chip" data-filter="found" type="button">Found</button>
+    <button class="chip" data-filter="notfound" type="button">Not found</button>
+    <button class="chip" data-filter="unchecked" type="button">Unchecked</button>
+    <span style="flex:1"></span>
+    <button class="small-btn" type="button" onclick="copyReport()">Copy report</button>
+    <button class="small-btn primary" type="button" onclick="downloadReport()">Download report (.txt)</button>
+   </div>
+   <div class="grid" id="resultGrid"></div>
+   <div class="note" style="margin-top:24px">Need this verified for you? A professional investigation cross-checks photos, bios, locations and linked accounts, separates verified findings from leads, and delivers a formal report with a confidence level. <a href="#services" style="color:var(--orange);font-weight:800">See services →</a></div>
+  </div>
+ </section>
+
+ <!-- SEARCH TYPES -->
+ <section class="alt" id="types">
+  <div class="wrap">
+   <div class="kicker">Data sources</div><h2>Eight ways to start a search</h2>
+   <p class="sub">Every search uses publicly available information and lawful, ethical methods only. Pick a type and the tool builds the right public checks for you.</p>
+   <div class="cards3" id="typeCards"></div>
+  </div>
+ </section>
+
+ <!-- HOW -->
+ <section id="how">
+  <div class="wrap">
+   <div class="kicker">How it works</div><h2>From a username to a verified answer</h2>
+   <div class="steps">
+    <div class="step"><b class="num">01</b><h3>Enter what you have</h3><p>A username, email, phone number, name, company or domain. One input is enough to start.</p></div>
+    <div class="step"><b class="num">02</b><h3>Open and verify</h3><p>The tool builds the public profile link for 45 platforms. You open each one and mark what actually exists.</p></div>
+    <div class="step"><b class="num">03</b><h3>Report with confidence</h3><p>Copy or download your findings — or hire a professional investigation for cross-verification and a formal report.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- SERVICES / ABOUT -->
+ <section class="alt" id="services">
+  <div class="wrap split">
+   <div>
+    <div class="kicker">My services</div>
+    <h2>Professional OSINT &amp; cyber security investigation</h2>
+    <p class="sub">I help individuals and small businesses verify identities, expose fake profiles and scams, and understand a digital footprint — using public sources, documented methodology and evidence-based reasoning.</p>
+    <ul class="service-list">
+     <li>OSINT investigations</li><li>Username &amp; social media checks</li>
+     <li>Scam / fraud investigation</li><li>Fake-profile verification</li>
+     <li>Background checks</li><li>Identity verification</li>
+     <li>Online harassment cases</li><li>Malware analysis</li>
+     <li>Penetration testing*</li><li>Cyber security consulting</li>
+    </ul>
+    <p style="color:var(--dim);font-size:14px">*Testing only with written authorization from the system owner.</p>
+    <div class="hero-cta" style="justify-content:flex-start">
+     <a class="btn solid" href="https://www.fiverr.com/chanchaldas71/" target="_blank" rel="noopener">Hire me on Fiverr</a>
+     <a class="btn orange" href="https://www.upwork.com/freelancers/~01a2f46c9bbaeb18e8" target="_blank" rel="noopener">Hire me on Upwork</a>
+    </div>
+   </div>
+   <div class="profile-card" id="about">
+    <div class="initials">AD</div>
+    <h3>Abhijit Das</h3>
+    <p><b style="color:var(--orange)">OSINT Expert · Cyber Security Specialist · Ethical Hacker · Malware Analyst · Digital Investigator</b></p>
+    <p>Founder / lead of <b style="color:#fff">Global Cyber Security</b>, with 7+ years of professional experience working with clients on Fiverr and Upwork.</p>
+    <p>Every report separates verified findings from unverified leads and states a confidence level. No invented facts, no private data, no promised outcomes.</p>
+    <div class="hero-cta" style="justify-content:flex-start">
+     <a class="btn" href="https://www.linkedin.com/in/abhijitdas07/" target="_blank" rel="noopener">LinkedIn</a>
+     <a class="btn" href="mailto:contact.abhijitdas.com@gmail.com">Email me</a>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- PRICING -->
+ <section id="pricing">
+  <div class="wrap">
+   <div class="kicker">Pricing</div><h2>Free tool, professional option</h2>
+   <div class="price-grid">
+    <div class="price">
+     <h3>Free Search</h3><div class="amount">$0</div><p class="sub">For a quick first check, done by you.</p>
+     <ul><li>Username search across 45 platforms</li><li>Email, domain &amp; other public checks</li><li>Found / not-found tracking</li><li>Copy &amp; download your report</li><li>No account required</li></ul>
+     <a class="btn" href="#search">Start free search</a>
+    </div>
+    <div class="price featured">
+     <h3>Professional Investigation</h3><div class="amount">Custom <small>quote per case</small></div>
+     <p class="sub">For when the answer has to be verified, not guessed.</p>
+     <ul><li>Cross-platform identity verification</li><li>Photo, bio &amp; metadata analysis</li><li>Scam / fake-profile risk assessment</li><li>Formal report: target, methodology, findings, confidence</li><li>Delivered through Fiverr or Upwork</li></ul>
+     <div class="hero-cta" style="justify-content:flex-start">
+      <a class="btn solid" href="https://www.fiverr.com/chanchaldas71/" target="_blank" rel="noopener">Get a quote on Fiverr</a>
+      <a class="btn orange" href="https://www.upwork.com/freelancers/~01a2f46c9bbaeb18e8" target="_blank" rel="noopener">Upwork</a>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- GUIDES -->
+ <section class="alt" id="guides">
+  <div class="wrap">
+   <div class="kicker">Resources</div><h2>OSINT guides &amp; field notes</h2>
+   <p class="sub">Short, practical checklists from real investigation work. Free to read, free to share with credit.</p>
+   <div class="cards3" id="guideCards"></div>
+  </div>
+ </section>
+
+ <!-- FAQ -->
+ <section id="faq">
+  <div class="wrap">
+   <div class="kicker">FAQ</div><h2>Questions, answered straight</h2>
+   <details><summary>Does a matching username prove it's the same person?</summary><p>No. The same username can belong to different people on different platforms. Treat every match as a lead, then verify with profile photos, bios, locations, writing style and linked accounts before attributing it to anyone.</p></details>
+   <details><summary>Why do I have to open each profile myself?</summary><p>Platforms block automated checking and their terms restrict scraping. Opening the real public profile is the honest, lawful way to verify — and it means you see exactly what the evidence shows.</p></details>
+   <details><summary>Is this tool legal to use?</summary><p>Yes, when used on publicly available information for a lawful purpose — verifying your own footprint, checking a seller before you pay, or investigating a scam against you. Do not use it to stalk, harass or dox anyone. Always follow each platform's terms.</p></details>
+   <details><summary>Can you find a private phone number or home address?</summary><p>No. I work with public sources and ethical, legal methods only. I will not provide private contact details, passwords, or non-public personal data.</p></details>
+   <details><summary>What does a professional report include?</summary><p>Investigation target, methodology, technical validation, OSINT findings, risk assessment, summary, confidence level and conclusion — formal and client-ready, with verified findings separated from leads.</p></details>
+  </div>
+ </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+ <div class="wrap">
+  <div class="foot-top">
+   <div>
+    <a class="logo" href="#top"><span class="logo-mark">⌕</span> USERNAME&nbsp;<span>SEARCH</span></a>
+    <p>Professional OSINT search across 8 search types and 45 public platforms, with verified reporting by Abhijit Das — Global Cyber Security.</p>
+    <div class="hero-cta" style="justify-content:flex-start;margin-top:20px">
+     <button class="create" type="button" onclick="openModal('signup')">Create account</button>
+     <button class="login" type="button" style="display:block" onclick="openModal('login')">Log in</button>
+    </div>
+    <p style="margin-top:20px"><a href="mailto:contact.abhijitdas.com@gmail.com" style="text-decoration:underline">contact.abhijitdas.com@gmail.com</a></p>
+   </div>
+   <div class="subscribe">
+    <h3>Product updates by email</h3>
+    <form id="subscribeForm">
+     <input type="email" id="subscribeEmail" placeholder="Your email address" aria-label="Your email address" required>
+     <button type="submit">Subscribe</button>
+    </form>
+    <small>Opens your email app to confirm — nothing is stored on this site. We respect your privacy. Unsubscribe at any time.</small>
+   </div>
+  </div>
+
+  <div class="foot-grid">
+   <div><h4>Product</h4><a href="#search">Free search</a><a href="#types">Search types</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#services">Professional search</a></div>
+   <div><h4>Search</h4><a href="#search" data-tab-link="username">Username search</a><a href="#search" data-tab-link="email">Email OSINT</a><a href="#search" data-tab-link="phone">Phone number OSINT</a><a href="#search" data-tab-link="people">People search</a><a href="#search" data-tab-link="domain">Domain search</a><a href="#search" data-tab-link="breach">Data breach search</a></div>
+   <div><h4>Industries</h4><a href="#services">Cyber security</a><a href="#services">Fraud &amp; scams</a><a href="#services">Research professionals</a><a href="#services">Small businesses</a><a href="#services">Background checks</a></div>
+   <div><h4>Resources</h4><a href="#guides">OSINT guides</a><a href="#faq">FAQ</a><a href="#how">Documentation</a><a href="#guides">Field guides</a><a href="#about">About</a></div>
+   <div><h4>Company</h4><a href="#about">About Abhijit Das</a><a href="#services">Services</a><a href="mailto:contact.abhijitdas.com@gmail.com">Contact us</a><a href="https://www.fiverr.com/chanchaldas71/" target="_blank" rel="noopener">Fiverr</a><a href="https://www.upwork.com/freelancers/~01a2f46c9bbaeb18e8" target="_blank" rel="noopener">Upwork</a></div>
+  </div>
+
+  <div class="foot-bottom">
+   <span>© 2026 Username Search by Abhijit Das. All rights reserved.</span>
+   <nav><a href="#faq">Privacy</a><a href="#faq">Terms of use</a><a href="#services">Ethics</a><span style="color:var(--orange);font-weight:800;padding:8px 0">#OSINT4Good</span></nav>
+   <div class="socials">
+    <a href="https://www.linkedin.com/in/abhijitdas07/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+    <a href="https://github.com/chanchaldas71/global-cyber-security-osint" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+    <a href="https://linktr.ee/abhijitdasofficial" target="_blank" rel="noopener" aria-label="Linktree">↗</a>
+    <a href="#top" aria-label="Back to top">↑</a>
+   </div>
+  </div>
+  <p style="color:var(--dim);font-size:13.5px;line-height:1.6;margin:18px 0 0">Username Search is operated by Abhijit Das, Global Cyber Security. Public sources only — always follow each platform's terms and conditions, and verify before you attribute any account to a person.</p>
+ </div>
+</footer>
+
+<!-- LOGIN / SIGNUP MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-card">
+  <button class="close" type="button" onclick="closeModal()" aria-label="Close">✕</button>
+  <h2 id="modalTitle">Sign in to <span>Username Search</span></h2>
+  <p class="sub" id="modalSub">Enter your details to continue</p>
+  <form id="authForm">
+   <div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="you@company.com" required></div>
+   <div class="field"><label for="authPass">Password <span id="passHint" style="color:var(--dim);font-weight:400"></span></label><input id="authPass" type="password" placeholder="Enter your password" required></div>
+   <div class="field" id="confirmField" style="display:none"><label for="authPass2">Confirm password</label><input id="authPass2" type="password" placeholder="Confirm your password"></div>
+   <button class="btn solid wide" type="submit" id="authSubmit">Sign In</button>
+  </form>
+  <div class="note">Accounts are not live yet on this free tool — <b>no password is stored or sent anywhere</b>. Free search works without an account. For a professional investigation, message me on <a href="https://www.fiverr.com/chanchaldas71/" target="_blank" rel="noopener" style="color:var(--orange);font-weight:800">Fiverr</a> or <a href="https://www.upwork.com/freelancers/~01a2f46c9bbaeb18e8" target="_blank" rel="noopener" style="color:var(--orange);font-weight:800">Upwork</a>.</div>
+  <p style="text-align:center;color:var(--muted);margin:20px 0 0"><span id="switchText">Don't have an account?</span> <a href="#" id="switchLink" style="color:var(--orange);font-weight:800">Create one</a></p>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var PLATFORMS=[
+["Instagram","Social","https://www.instagram.com/{u}/"],["X (Twitter)","Social","https://x.com/{u}"],
+["Facebook","Social","https://www.facebook.com/{u}"],["TikTok","Social","https://www.tiktok.com/@{u}"],
+["YouTube","Creator","https://www.youtube.com/@{u}"],["Threads","Social","https://www.threads.net/@{u}"],
+["Reddit","Community","https://www.reddit.com/user/{u}"],["Pinterest","Social","https://www.pinterest.com/{u}/"],
+["Twitch","Creator","https://www.twitch.tv/{u}"],["Telegram","Messaging","https://t.me/{u}"],
+["Snapchat","Social","https://www.snapchat.com/add/{u}"],["LinkedIn","Professional","https://www.linkedin.com/in/{u}"],
+["GitHub","Developer","https://github.com/{u}"],["GitLab","Developer","https://gitlab.com/{u}"],
+["Bitbucket","Developer","https://bitbucket.org/{u}/"],["CodePen","Developer","https://codepen.io/{u}"],
+["Replit","Developer","https://replit.com/@{u}"],["Hacker News","Developer","https://news.ycombinator.com/user?id={u}"],
+["Kaggle","Developer","https://www.kaggle.com/{u}"],["Hugging Face","Developer","https://huggingface.co/{u}"],
+["npm","Developer","https://www.npmjs.com/~{u}"],["Docker Hub","Developer","https://hub.docker.com/u/{u}"],
+["Medium","Writing","https://medium.com/@{u}"],["Substack","Writing","https://{u}.substack.com"],
+["WordPress","Writing","https://{u}.wordpress.com"],["Blogger","Writing","https://{u}.blogspot.com"],
+["Tumblr","Writing","https://{u}.tumblr.com"],["Quora","Community","https://www.quora.com/profile/{u}"],
+["Behance","Design","https://www.behance.net/{u}"],["Dribbble","Design","https://dribbble.com/{u}"],
+["DeviantArt","Design","https://www.deviantart.com/{u}"],["Flickr","Photo","https://www.flickr.com/people/{u}"],
+["Vimeo","Creator","https://vimeo.com/{u}"],["SoundCloud","Music","https://soundcloud.com/{u}"],
+["Spotify","Music","https://open.spotify.com/user/{u}"],["Last.fm","Music","https://www.last.fm/user/{u}"],
+["Steam","Gaming","https://steamcommunity.com/id/{u}"],["Keybase","Security","https://keybase.io/{u}"],
+["Gravatar","Identity","https://gravatar.com/{u}"],["About.me","Identity","https://about.me/{u}"],
+["Linktree","Identity","https://linktr.ee/{u}"],["Carrd","Identity","https://{u}.carrd.co"],
+["Product Hunt","Community","https://www.producthunt.com/@{u}"],["Patreon","Creator","https://www.patreon.com/{u}"],
+["Ko-fi","Creator","https://ko-fi.com/{u}"]
+];
+var TABS={
+ username:{word:"Digital Footprints",prefix:"@",ph:"Enter username",helper:"Free · No account needed · Public sources only · You verify each profile yourself"},
+ email:{word:"Email Intelligence",prefix:"✉",ph:"Enter email address",helper:"Checks public mentions, breach exposure and linked public profiles"},
+ phone:{word:"Phone Intelligence",prefix:"📞",ph:"Enter phone number with country code",helper:"Public mentions only — never private subscriber data"},
+ people:{word:"People Intelligence",prefix:"👤",ph:"Enter full name",helper:"Public profiles and mentions matching this name"},
+ company:{word:"Company Intelligence",prefix:"🏢",ph:"Enter company name",helper:"Public company footprint, domains and profiles"},
+ domain:{word:"Domain Intelligence",prefix:"🌐",ph:"Enter domain, e.g. example.com",helper:"WHOIS, certificates, subdomains and reputation checks"},
+ threat:{word:"Threat Intelligence",prefix:"🛡",ph:"Enter domain, IP or indicator",helper:"Reputation and threat-intelligence lookups"},
+ breach:{word:"Breach Exposure",prefix:"🗄",ph:"Enter email address",helper:"Check whether an email appears in known public breaches"}
+};
+var currentTab="username", results=[], historyList=[], statusFilter="all", lastQuery="", lastType="username";
+
+function $(id){return document.getElementById(id)}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2800)}
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function enc(s){return encodeURIComponent(s)}
+
+function setTab(tab){
+ currentTab=tab;
+ document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("active",b.dataset.tab===tab)});
+ $("heroWord").textContent=TABS[tab].word;
+ $("prefix").textContent=TABS[tab].prefix;
+ $("query").placeholder=TABS[tab].ph;
+ $("helper").textContent=TABS[tab].helper;
+ $("error").textContent="";
+}
+document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){setTab(b.dataset.tab);$("query").focus()})});
+document.querySelectorAll("[data-tab-link]").forEach(function(a){a.addEventListener("click",function(){setTab(a.dataset.tabLink)})});
+
+function externalChecks(type,q){
+ var g="https://www.google.com/search?q=", b="https://www.bing.com/search?q=", d="https://duckduckgo.com/?q=";
+ var exact='"'+q+'"';
+ if(type==="email")return[
+  ["Have I Been Pwned","Breach","https://haveibeenpwned.com/account/"+enc(q)],
+  ["Google exact search","Web mentions",g+enc(exact)],["Bing exact search","Web mentions",b+enc(exact)],
+  ["DuckDuckGo search","Web mentions",d+enc(exact)],
+  ["Gravatar check","Identity","https://gravatar.com/"+enc(q.split("@")[0])],
+  ["Email domain","Domain","https://who.is/whois/"+enc(q.split("@")[1]||"")]];
+ if(type==="domain"||type==="threat"){
+  var dom=q.replace(/^https?:\/\//,"").split("/")[0];
+  return[["WHOIS lookup","Registration","https://who.is/whois/"+enc(dom)],
+  ["crt.sh certificates","Subdomains","https://crt.sh/?q=%25."+enc(dom)],
+  ["urlscan search","Reputation","https://urlscan.io/search/#domain%3A"+enc(dom)],
+  ["VirusTotal","Threat intel","https://www.virustotal.com/gui/domain/"+enc(dom)],
+  ["Google site search","Indexed pages",g+enc("site:"+dom)],
+  ["Wayback Machine","History","https://web.archive.org/web/*/"+enc(dom)]];}
+ if(type==="breach")return[
+  ["Have I Been Pwned","Breach check","https://haveibeenpwned.com/account/"+enc(q)],
+  ["Firefox Monitor","Breach check","https://monitor.mozilla.org/"],
+  ["Google exact search","Web mentions",g+enc(exact)]];
+ if(type==="phone")return[
+  ["Google exact search","Web mentions",g+enc(exact)],["Bing exact search","Web mentions",b+enc(exact)],
+  ["DuckDuckGo search","Web mentions",d+enc(exact)],
+  ["WhatsApp public link","Messaging","https://wa.me/"+enc(q.replace(/[^0-9]/g,""))],
+  ["Telegram search","Messaging","https://t.me/"+enc(q.replace(/[^0-9]/g,""))]];
+ if(type==="people")return[
+  ["Google exact search","Web mentions",g+enc(exact)],["LinkedIn search","Professional","https://www.linkedin.com/search/results/people/?keywords="+enc(q)],
+  ["Facebook search","Social","https://www.facebook.com/search/people/?q="+enc(q)],
+  ["X search","Social","https://x.com/search?q="+enc(exact)+"&f=user"],
+  ["Instagram search","Social","https://www.instagram.com/explore/search/keyword/?q="+enc(q)],
+  ["Bing exact search","Web mentions",b+enc(exact)]];
+ if(type==="company")return[
+  ["Google exact search","Web mentions",g+enc(exact)],["LinkedIn companies","Professional","https://www.linkedin.com/search/results/companies/?keywords="+enc(q)],
+  ["Crunchbase search","Company data","https://www.crunchbase.com/textsearch?q="+enc(q)],
+  ["OpenCorporates","Registration","https://opencorporates.com/companies?utf8=%E2%9C%93&q="+enc(q)],
+  ["Google news","News","https://news.google.com/search?q="+enc(q)]];
+ return[];
+}
+
+function validate(type,q){
+ if(!q)return "Enter a "+type+" to start the search.";
+ if(type==="username"&&!/^[A-Za-z0-9._-]{2,40}$/.test(q))return "Usernames use letters, numbers, dots, underscores or hyphens (2–40 characters), without @ or spaces.";
+ if((type==="email"||type==="breach")&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q))return "Enter a valid email address, e.g. name@example.com.";
+ if(type==="domain"&&!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(q.replace(/^https?:\/\//,"").split("/")[0]))return "Enter a valid domain, e.g. example.com.";
+ if(type==="phone"&&q.replace(/[^0-9]/g,"").length<7)return "Enter a phone number with country code, e.g. +8801XXXXXXXXX.";
+ return "";
+}
+
+function runSearch(){
+ var q=$("query").value.trim().replace(/^@/,"");
+ var err=validate(currentTab,q);
+ if(err){$("error").textContent=err;$("query").focus();return}
+ $("error").textContent=""; lastQuery=q; lastType=currentTab; statusFilter="all";
+ document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("active",c.dataset.filter==="all")});
+ if(currentTab==="username"){
+  results=PLATFORMS.map(function(p){return{name:p[0],cat:p[1],url:p[2].replace("{u}",enc(q)),status:"unchecked"}});
+ }else{
+  results=externalChecks(currentTab,q).map(function(p){return{name:p[0],cat:p[1],url:p[2],status:"unchecked"}});
+ }
+ if(historyList.indexOf(currentTab+":"+q)===-1){historyList.unshift(currentTab+":"+q);historyList=historyList.slice(0,8);renderHistory()}
+ $("resultsTitle").textContent=(currentTab==="username"?"@":"")+q+" — "+results.length+" public checks";
+ $("results").style.display="block";
+ renderResults();
+ $("results").scrollIntoView({behavior:"smooth"});
+ toast("Search ready — open each profile to verify it.");
+}
+$("searchForm").addEventListener("submit",function(e){e.preventDefault();runSearch()});
+
+function renderHistory(){
+ $("history").innerHTML=historyList.map(function(h){
+  var parts=h.split(":");var label=parts.slice(1).join(":");
+  return '<button type="button" onclick="rerun(\''+esc(parts[0])+'\',\''+esc(label).replace(/'/g,"\\'")+'\')">↺ '+esc(label)+'</button>';
+ }).join("");
+}
+function rerun(type,q){setTab(type);$("query").value=q;runSearch()}
+function goResults(){
+ if(!results.length){toast("Run a free search first — results will appear here.");document.getElementById("search").scrollIntoView({behavior:"smooth"});return false}
+ return true;
+}
+
+function renderResults(){
+ var filterText=$("filter").value.trim().toLowerCase();
+ var found=results.filter(function(r){return r.status==="found"}).length;
+ var not=results.filter(function(r){return r.status==="notfound"}).length;
+ $("statTotal").textContent=results.length;$("statFound").textContent=found;
+ $("statNot").textContent=not;$("statLeft").textContent=results.length-found-not;
+ var visible=results.map(function(r,i){return{r:r,i:i}}).filter(function(x){
+  if(statusFilter!=="all"&&x.r.status!==statusFilter)return false;
+  if(filterText&&x.r.name.toLowerCase().indexOf(filterText)===-1&&x.r.cat.toLowerCase().indexOf(filterText)===-1)return false;
+  return true;
+ });
+ $("resultGrid").innerHTML=visible.length?visible.map(function(x){
+  var r=x.r, label=r.status==="found"?"● Found":r.status==="notfound"?"● Not found":"○ Verify manually";
+  return '<article class="card"><div class="top"><div style="display:flex;gap:13px;align-items:center">'
+   +'<div class="avatar">'+esc(r.name.charAt(0))+'</div><div><h3>'+esc(r.name)+'</h3><div class="cat">'+esc(r.cat)+'</div></div></div>'
+   +'<span class="status '+r.status+'">'+label+'</span></div>'
+   +'<p class="url">'+esc(r.url)+'</p><div class="card-actions">'
+   +'<a class="small-btn primary" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">Open profile ↗</a>'
+   +'<button class="small-btn" type="button" onclick="mark('+x.i+',\'found\')">✓ Found</button>'
+   +'<button class="small-btn" type="button" onclick="mark('+x.i+',\'notfound\')">✕ Not found</button>'
+   +'</div></article>';
+ }).join(""):'<p class="sub">No platforms match this filter.</p>';
+}
+function mark(i,status){results[i].status=(results[i].status===status?"unchecked":status);renderResults()}
+$("filter").addEventListener("input",renderResults);
+document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){
+ statusFilter=c.dataset.filter;
+ document.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("active",x===c)});
+ renderResults();
+})});
+
+function reportText(){
+ var lines=["USERNAME SEARCH — INVESTIGATION REPORT","By Abhijit Das · Global Cyber Security","",
+ "Target: "+lastQuery,"Search type: "+lastType,"Date: "+new Date().toISOString().slice(0,10),"",
+ "METHODOLOGY","Public-source checks only. Each profile link was opened and verified manually.",
+ "A matching username is a lead, not proof of identity.","","FINDINGS"];
+ results.forEach(function(r){lines.push("["+(r.status==="found"?"FOUND":r.status==="notfound"?"NOT FOUND":"UNCHECKED")+"] "+r.name+" — "+r.url)});
+ var found=results.filter(function(r){return r.status==="found"}).length;
+ lines.push("","SUMMARY",found+" of "+results.length+" checks marked found.",
+ "Confidence: based only on the manual verification recorded above.",
+ "","Professional verified investigation: https://www.fiverr.com/chanchaldas71/");
+ return lines.join("\n");
+}
+function copyReport(){
+ if(!results.length){toast("Run a search first.");return}
+ var text=reportText();
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Report copied.")},function(){toast("Copy failed — use Download instead.")})}
+ else toast("Copy is not available here — use Download instead.");
+}
+function downloadReport(){
+ if(!results.length){toast("Run a search first.");return}
+ var blob=new Blob([reportText()],{type:"text/plain"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="username-search-"+lastQuery.replace(/[^a-z0-9._-]+/gi,"-")+"-report.txt";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+ toast("Report downloaded.");
+}
+
+/* Type cards + guides */
+var TYPE_CARDS=[
+["👤","Username search","Check one handle across 45 social, creator, developer and community platforms.","username"],
+["✉","Email OSINT","Public mentions, breach exposure and the domain behind an email address.","email"],
+["📞","Phone number OSINT","Public mentions of a number — never private subscriber data.","phone"],
+["👥","People search","Public profiles and mentions matching a full name.","people"],
+["🏢","Company search","A company's public footprint, registration and news presence.","company"],
+["🌐","Domain search","WHOIS, certificates, subdomains, history and reputation.","domain"],
+["🛡","Threat intelligence","Reputation checks for a domain, IP or indicator.","threat"],
+["🗄","Data breach search","Whether an email appears in known public data breaches.","breach"],
+["⬡","Professional investigation","Cross-verified identity, scam and fake-profile cases with a formal report.",null]
+];
+$("typeCards").innerHTML=TYPE_CARDS.map(function(c){
+ var link=c[3]?'<a href="#search" data-tab-link="'+c[3]+'">Start this search →</a>':'<a href="#services">See my services →</a>';
+ return '<article class="feature"><div class="icon">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p>'+link+'</article>';
+}).join("");
+document.querySelectorAll("#typeCards [data-tab-link]").forEach(function(a){a.addEventListener("click",function(){setTab(a.dataset.tabLink)})});
+
+var GUIDES=[
+["How to verify a social media profile","Check account age, photo history, follower patterns, linked accounts and posting consistency before you trust — or pay — anyone."],
+["7 warning signs of a fake profile","Stolen photos, new accounts, pressure to move off-platform, too-good offers, and stories that change. Spot them early."],
+["Reverse image search, step by step","Use profile photos and background details to find where an image appeared first and who it really belongs to."],
+["Check a seller before you pay","Username checks, domain age, breach exposure and public reviews — a 10-minute routine that prevents most scams."],
+["Protect your own digital footprint","Audit your usernames, reuse, public emails and old accounts, then lock down what strangers can learn about you."],
+["What an OSINT report should contain","Target, methodology, technical validation, findings, risk assessment and a stated confidence level — nothing invented."]
+];
+$("guideCards").innerHTML=GUIDES.map(function(g){
+ return '<article class="feature"><div class="icon">▤</div><h3>'+g[0]+'</h3><p>'+g[1]+'</p><a href="https://www.linkedin.com/in/abhijitdas07/" target="_blank" rel="noopener">Read on LinkedIn →</a></article>';
+}).join("");
+
+/* Modal */
+var authMode="login";
+function openModal(mode){
+ authMode=mode;
+ $("modalTitle").innerHTML=mode==="login"?'Sign in to <span>Username Search</span>':"Create your account";
+ $("modalSub").textContent=mode==="login"?"Enter your details to continue":"No credit card required";
+ $("confirmField").style.display=mode==="signup"?"block":"none";
+ $("passHint").textContent=mode==="signup"?"(min. 8 characters)":"";
+ $("authSubmit").textContent=mode==="login"?"Sign In":"Create Account";
+ $("switchText").textContent=mode==="login"?"Don't have an account?":"Already have an account?";
+ $("switchLink").textContent=mode==="login"?"Create one":"Sign in";
+ $("modal").classList.add("open");$("authEmail").focus();
+}
+function closeModal(){$("modal").classList.remove("open")}
+$("switchLink").addEventListener("click",function(e){e.preventDefault();openModal(authMode==="login"?"signup":"login")});
+$("modal").addEventListener("click",function(e){if(e.target===$("modal"))closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+$("authForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(authMode==="signup"){
+  if($("authPass").value.length<8){toast("Password must be at least 8 characters.");return}
+  if($("authPass").value!==$("authPass2").value){toast("Passwords do not match.");return}
+ }
+ $("authPass").value="";$("authPass2").value="";
+ closeModal();
+ toast("Accounts are not live yet — free search needs no account. Nothing was stored.");
+ document.getElementById("search").scrollIntoView({behavior:"smooth"});
+});
+$("subscribeForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var email=$("subscribeEmail").value.trim();
+ var a=document.createElement("a");
+ a.href="mailto:contact.abhijitdas.com@gmail.com?subject="+enc("Subscribe me to Username Search updates")+"&body="+enc("Please subscribe this email to product updates: "+email);
+ document.body.appendChild(a);a.click();a.remove();
+});
+setTab("username");
+</script>
+</body>
+</html>
